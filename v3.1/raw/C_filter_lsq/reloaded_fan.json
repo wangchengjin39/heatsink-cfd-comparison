@@ -1,0 +1,15 @@
+{
+  "case_id": "C",
+  "run_id": "C_filter_lsq",
+  "loaded_curve_points": 29,
+  "first_point": {
+    "item": 0,
+    "value": 91.01
+  },
+  "last_point": {
+    "item": 3.514739229024943,
+    "value": 7.31293725329599
+  },
+  "max_abs_serialization_difference_si": 3.552713678800501e-15,
+  "matches_within_1e_8_si": true
+}

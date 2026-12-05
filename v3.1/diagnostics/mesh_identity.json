@@ -1,0 +1,10 @@
+{
+  "B": {
+    "same_mesh": true,
+    "archived_and_current_mesh_sha256": "b5c5e6e613e0c47066702179697bcfdf3c11b7d11ccafd769a3cadc012584472"
+  },
+  "C": {
+    "same_mesh": true,
+    "archived_and_current_mesh_sha256": "446f9b09b20809fce506300e6567e5bada2a9fb412a033a21e52bb21a1509ea9"
+  }
+}

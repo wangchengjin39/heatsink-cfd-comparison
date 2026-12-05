@@ -1,0 +1,23 @@
+{
+  "modelled_fan_area_m2": 0.00147,
+  "reference_fan_density_kg_m3": 1.1839561706208181,
+  "v3_inlet_face_density": [
+    {
+      "case_id": "B",
+      "minimum": 1.183956170620818,
+      "maximum": 1.183956170620818,
+      "mean": 1.1839561706208181
+    },
+    {
+      "case_id": "C",
+      "minimum": 1.183956170620818,
+      "maximum": 1.183956170620818,
+      "mean": 1.183956170620818
+    }
+  ],
+  "density_basis": "Mean of the two archived Fluent inlet-face densities, same constant reference for both.",
+  "equation": "Pt_jump = archived_Delta_Ps(Q) + rho_ref*(Q/A_model)^2/2.",
+  "static_source": "Delta AFB0412HHB printed p.5, 12.0 VDC. Retain v3.0 digitized ordinates.",
+  "physical_scope": "Equivalent fan on CFD inlet plane. Actual fan discharge area and adapter losses are undisclosed.",
+  "max_quadratic_linearization_error_pa": 0.005826188953751045
+}

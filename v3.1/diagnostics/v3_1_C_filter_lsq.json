@@ -1,0 +1,82 @@
+{
+  "cell_count": 601786,
+  "fluid_count": 308962,
+  "fluid_volume_m3": 0.0001652999999999998,
+  "rho_kg_m3": 1.1289675804031438,
+  "rho_range_kg_m3": [
+    0.9005960001055616,
+    1.1848238694766333
+  ],
+  "cold_count": 47250,
+  "cold_volume_m3": 1.055126663218698e-05,
+  "cold_volume_fraction": 0.06383101410881423,
+  "cold_deficit_volume_integral_k_m3": 1.7339703880337554e-10,
+  "minimum": {
+    "cell_id": 204398,
+    "zone": "fff-inlet",
+    "t_k": 297.93165158507855,
+    "xyz_m": [
+      -0.000650463105318716,
+      -0.003609981659784142,
+      0.025210670774247497
+    ],
+    "u_x_m_s": 2.276185627035013,
+    "adjacent_boundary": [],
+    "adjacent_reversed_boundary": [],
+    "within_one_ring_of_reversed_boundary": []
+  },
+  "cold_count_below_inlet_minus_0_01_k": 96,
+  "cold_counts_at_reverse": {
+    "inlet": 0,
+    "outlet": 0
+  },
+  "cold_counts_within_one_ring_of_reverse": {
+    "inlet": 0,
+    "outlet": 0
+  },
+  "cold_count_negative_u": 0,
+  "cell_zones": {
+    "fff-__1": {
+      "fluid_count": 158520,
+      "fluid_volume_m3": 0.00013589999999999978,
+      "cold_count": 166,
+      "cold_volume_m3": 1.4249853741741694e-07,
+      "min_k": 298.1499897519723
+    },
+    "fff-inlet": {
+      "fluid_count": 92259,
+      "fluid_volume_m3": 1.4699999999999993e-05,
+      "cold_count": 47084,
+      "cold_volume_m3": 1.0408768094769563e-05,
+      "min_k": 297.93165158507855
+    },
+    "fff-outlet": {
+      "fluid_count": 58183,
+      "fluid_volume_m3": 1.4700000000000012e-05,
+      "cold_count": 0,
+      "cold_volume_m3": 0.0,
+      "min_k": 298.150147032032
+    }
+  },
+  "boundaries": {
+    "inlet": {
+      "face_count": 478,
+      "area_m2": 0.00147,
+      "reverse_faces": 0,
+      "reverse_area_fraction": 0.0,
+      "reverse_mass_kg_s": 0.0,
+      "net_outward_kg_s": -0.0048490631965615715,
+      "reverse_face_min_k": null
+    },
+    "outlet": {
+      "face_count": 217,
+      "area_m2": 0.0014700000000000002,
+      "reverse_faces": 23,
+      "reverse_area_fraction": 0.04856927512274683,
+      "reverse_mass_kg_s": 3.4211744786728305e-05,
+      "net_outward_kg_s": 0.0048490642877704986,
+      "reverse_face_min_k": 298.15
+    }
+  },
+  "module_tmax_k": 398.05342913655375
+}

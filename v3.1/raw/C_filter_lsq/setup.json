@@ -1,0 +1,293 @@
+{
+  "case_id": "C",
+  "variant": "filter-lsq",
+  "wall": {
+    "thermal_condition": "Coupled",
+    "material": "tim-grease",
+    "wall_thickness": {
+      "option": "value",
+      "value": 0.00015
+    },
+    "heat_generation_rate": {
+      "option": "value",
+      "value": 0
+    },
+    "enable_shell_conduction": false,
+    "caf": {
+      "option": "value",
+      "value": 1
+    }
+  },
+  "fan": {
+    "name": "inlet",
+    "momentum": {
+      "reference_frame": "Absolute",
+      "gauge_total_pressure": {
+        "option": "value",
+        "value": 0
+      },
+      "supersonic_or_initial_gauge_pressure": {
+        "option": "value",
+        "value": 0
+      },
+      "direction_specification_method": "Normal to Boundary",
+      "prevent_reverse_flow": false,
+      "pressure_jump": {
+        "option": "piecewise-linear",
+        "function_of": "normal-velocity",
+        "piecewise_linear": {
+          "function_of": "normal-velocity",
+          "data_points": [
+            {
+              "item": 0,
+              "value": 91.01
+            },
+            {
+              "item": 0.1417233560090703,
+              "value": 85.33189018153827
+            },
+            {
+              "item": 0.2834467120181406,
+              "value": 79.67756072615306
+            },
+            {
+              "item": 0.4251700680272109,
+              "value": 74.0470116338444
+            },
+            {
+              "item": 0.5668934240362812,
+              "value": 68.44024290461228
+            },
+            {
+              "item": 0.7086167800453514,
+              "value": 63.25225453845668
+            },
+            {
+              "item": 0.8503401360544218,
+              "value": 58.08804653537762
+            },
+            {
+              "item": 0.9920634920634921,
+              "value": 52.94761889537511
+            },
+            {
+              "item": 1.1337868480725624,
+              "value": 47.83097161844911
+            },
+            {
+              "item": 1.2273242630385488,
+              "value": 43.86671129857128
+            },
+            {
+              "item": 1.320861678004535,
+              "value": 39.91280970484961
+            },
+            {
+              "item": 1.4143990929705215,
+              "value": 35.96926683728405
+            },
+            {
+              "item": 1.507936507936508,
+              "value": 32.03608269587464
+            },
+            {
+              "item": 1.7063492063492065,
+              "value": 31.531119740077706
+            },
+            {
+              "item": 1.9047619047619049,
+              "value": 31.07276629591078
+            },
+            {
+              "item": 2.1031746031746033,
+              "value": 30.661022363373867
+            },
+            {
+              "item": 2.301587301587302,
+              "value": 30.29588794246696
+            },
+            {
+              "item": 2.434807256235828,
+              "value": 28.219415617455322
+            },
+            {
+              "item": 2.568027210884354,
+              "value": 26.163955621258108
+            },
+            {
+              "item": 2.70124716553288,
+              "value": 24.129507953875326
+            },
+            {
+              "item": 2.834467120181406,
+              "value": 22.116072615306965
+            },
+            {
+              "item": 2.9053287981859413,
+              "value": 20.616848791456874
+            },
+            {
+              "item": 2.9761904761904763,
+              "value": 19.12357005837593
+            },
+            {
+              "item": 3.0470521541950113,
+              "value": 17.63623641606412
+            },
+            {
+              "item": 3.1179138321995468,
+              "value": 16.154847864521432
+            },
+            {
+              "item": 3.217120181405896,
+              "value": 13.926891644853814
+            },
+            {
+              "item": 3.316326530612245,
+              "value": 11.710587803093707
+            },
+            {
+              "item": 3.4155328798185938,
+              "value": 9.505936339241103
+            },
+            {
+              "item": 3.514739229024943,
+              "value": 7.31293725329599
+            }
+          ]
+        }
+      }
+    },
+    "turbulence": {
+      "turbulence_specification": "Intensity and Hydraulic Diameter",
+      "turbulent_intensity": 0.05,
+      "hydraulic_diameter": 0.037215
+    },
+    "thermal": {
+      "total_temperature": {
+        "option": "value",
+        "value": 298.15
+      }
+    }
+  },
+  "advanced": {
+    "multi_grid": {
+      "mg_controls": {
+        "k": {
+          "cycle_type": "f-cycle",
+          "termination_criteria": 0.1,
+          "stabilization": "none"
+        },
+        "omega": {
+          "cycle_type": "f-cycle",
+          "termination_criteria": 0.1,
+          "stabilization": "none"
+        },
+        "pressure-coupled": {
+          "cycle_type": "f-cycle",
+          "termination_criteria": 0.1,
+          "stabilization": "none"
+        },
+        "temperature": {
+          "cycle_type": "f-cycle",
+          "termination_criteria": 0.1,
+          "stabilization": "none"
+        }
+      },
+      "amg_controls": {
+        "scalar_parameters": {
+          "fixed_cycle_parameters": {
+            "pre_sweeps": 0,
+            "post_sweeps": 3,
+            "max_cycle": 30
+          },
+          "coarsening_parameters": {
+            "max_coarse_levels": 40,
+            "coarsen_by_interval": 6,
+            "conservative_coarsening": true,
+            "aggressive_coarsening": true,
+            "laplace_coarsening": false
+          },
+          "smoother_type": "ILU"
+        },
+        "coupled_parameters": {
+          "fixed_cycle_parameters": {
+            "pre_sweeps": 0,
+            "post_sweeps": 3,
+            "max_cycle": 10
+          },
+          "coarsening_parameters": {
+            "max_coarse_levels": 40,
+            "coarsen_by_interval": 6,
+            "conservative_coarsening": true,
+            "aggressive_coarsening": true,
+            "laplace_coarsening": false
+          },
+          "smoother_type": "ILU"
+        },
+        "flexible_cycle_parameters": {
+          "sweeps": 2,
+          "max_fine_relaxations": 30,
+          "max_coarse_relaxations": 50
+        },
+        "options": {
+          "verbosity": 0
+        }
+      }
+    },
+    "expert": {
+      "spatial_discretization_limiter": {
+        "limiter_type": "default",
+        "cell_to_limiting": "cell-to-face",
+        "limiter_filter": false
+      },
+      "pseudo_time_method_usage": {
+        "k": {
+          "enable_pseudo_time_method": true,
+          "pseudo_time_scale_factor": 1.0,
+          "implicit_under_relaxation_factor": 0.8
+        },
+        "omega": {
+          "enable_pseudo_time_method": true,
+          "pseudo_time_scale_factor": 1.0,
+          "implicit_under_relaxation_factor": 0.8
+        },
+        "temperature": {
+          "enable_pseudo_time_method": true,
+          "pseudo_time_scale_factor": 1.0,
+          "implicit_under_relaxation_factor": 1.0
+        }
+      },
+      "wall_temp_alternate_formulation": false,
+      "save_cell_residuals": false,
+      "keep_temporary_memory": false,
+      "allow_all_disc_schemes": false
+    },
+    "energy_numerical_noise_filter": true,
+    "secondary_gradient_limiting": {
+      "energy": true,
+      "uds": false,
+      "mesh_quality_limits": {
+        "minimum": 0.9,
+        "maximum": 0.99
+      }
+    },
+    "energy_reconstruction_gradient_limiting": false,
+    "boundary_presto_treatment": false,
+    "relaxation_method": "gauss-seidel",
+    "enthalpy_reference_temperature": 298.15
+  },
+  "discretization": {
+    "gradient_scheme": "least-square-cell-based",
+    "discretization_scheme": {
+      "k": "second-order-upwind",
+      "mom": "second-order-upwind",
+      "omega": "second-order-upwind",
+      "pressure": "second-order",
+      "temperature": "second-order-upwind"
+    }
+  },
+  "density": {
+    "option": "incompressible-ideal-gas"
+  }
+}

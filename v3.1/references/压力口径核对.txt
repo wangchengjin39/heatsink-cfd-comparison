@@ -1,0 +1,18 @@
+Delta AFB0412HHB 压力口径核对
+
+1. Delta 产品页定义该型号的额定封堵压力为 Static Pressure。产品页直链规格书印刷第 5 页绘制 12.0 VDC 的 P–Q 线，纵轴 AIR PRESSURE，双刻度 mmH₂O 与 inH₂O。Delta 应用说明将这类风量和空气压力测试归于 AMCA 210 双室法。网页属性的 9.13 mmH₂O、0.325 m³/min 是另一组标称端点。本轮保留 v3.0 已归档的印刷曲线八个数字化静压点，避免在试验中混改源曲线。Delta F00 PDF 仅用于交叉比对，不是本次输入。
+https://www.delta-fan.com/products/AFB0412HHB.html
+https://www.delta-fan.com/Download/Spec/AFB0412HHB.pdf
+https://www.delta-fan.com/resources/application-notes.html
+
+2. AMCA 210 把风机静压定义为风机总压减去风机出口速度压。风机总压是出口总压减入口总压。Fluent Intake Fan 输入由环境总表压和随面法向流速变化的 Pressure Jump 组成。v3.0 原样读取的入风面总压报告是环境侧 0 Pa。原生入口静压加动压，以及入口下游 0.25 mm 全截面读取的总压，均复现 v3.0 加载的跳变，证明加载项在解中作用为总压跳变。
+https://www.amca.org/assets/resources/public/pdf/Publications/amca-210-25-downloadable.pdf
+https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_bcs_sec_bound_cond.html
+https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_fvdefs.html
+
+3. 两个算例都把风扇等效为风道入口面，A = 0.001470 m²。同一参考密度 1.183956170620818 kg/m³ 来自两份原 Fluent 入风面密度，原材料模型为不可压理想气体。以 Q 为 m³/s，v = Q/A，按 Pt_jump(Q) = Ps_Delta(Q) + 0.5·rho_ref·v² 建立总压曲线。Fluent 用法向速度查此分段线性表，最终按 29 点输入，速度压线性插值误差上界约 0.00583 Pa。57 点试算仅保留为诊断，Fluent 重读该先导文件时提示超出容量。环境压力继续取 0 Pa 总表压，两组使用相同表。
+   
+4. 后处理用风扇下游 0.25 mm 全风道截面质量加权总压与环境总表压求升压，用入口面静压和动压之和交叉核对。另用截面净体积流量和同一个参考密度扣除平均速度压，得到可与 Delta 原静压曲线对照的等效静压。出口表压 0 Pa 是风道压力出口边界定义，风道损失与风扇升压分别报告。
+
+5. 此处严格匹配的是等效风道入口面上的静压和总压口径。Delta 尺寸图给出外框 40 mm × 40 mm 与安装孔距，缺少可核实的有效风机排出面积、适配段损失或安装效应数据。模型不据此宣称精确复现真实适配器或整机台架性能。
+
